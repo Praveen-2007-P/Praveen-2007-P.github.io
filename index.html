@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praveen, aerospace engineering</title>
+<meta name="claude:search" content="Portfolio of Praveen, a second-year aerospace engineering student. Shows project cards, a build timeline, tools and contact links on a dark, space-themed page.">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--ink:#e8edfb;--soft:#9aa7c7;--hot:#ff8a4c;color-scheme:dark}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;padding:.8rem;z-index:1}
+a{color:var(--hot);text-decoration:none}main{max-width:60rem;margin:auto;padding:0 1.25rem 3rem}
+header{text-align:center;padding:4rem 0 2rem}h1{font-size:clamp(3rem,12vw,5.5rem);margin:.2rem 0;line-height:1.05}
+#photo{width:9rem;height:9rem;border-radius:50%;object-fit:cover;border:3px solid var(--hot)}
+.chips span{display:inline-block;border:1px solid var(--soft);border-radius:99px;padding:.15rem .9rem;margin:.25rem}
+h2{margin-top:3.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+article{background:var(--card);border-radius:14px;padding:1.25rem;transition:transform .2s}article:hover{transform:translateY(-4px)}
+article img{width:100%;border-radius:8px}small{color:var(--soft)}h3{margin:.3rem 0}
+ol{border-left:2px solid var(--hot);padding-left:1.25rem}li{margin-bottom:1rem}[hidden]{display:none!important}
+canvas{position:fixed;inset:0;z-index:-1}
+body{background:radial-gradient(ellipse at 50% -10%,#2b2160,var(--bg) 55%) fixed}
+header{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{background:linear-gradient(90deg,#fff,#8fb8ff,var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+#type{font:1.15rem ui-monospace,monospace;color:var(--hot);min-height:1.6em}#type:after{content:"▌"}
+.btn{display:inline-block;margin-top:1rem;padding:.7rem 1.6rem;border-radius:99px;background:var(--hot);color:#160b05;font-weight:700}
+article{background:#151c33cc;border:1px solid #ffffff1f}article:hover{transform:translateY(-8px);border-color:var(--hot);box-shadow:0 12px 40px #ff8a4c40}
+.cover{height:9rem;border-radius:8px;background:linear-gradient(135deg,#1d2b64,#7b3f8c,#ff8a4c);display:grid;place-items:center;font:600 3rem ui-monospace,monospace;color:#fff}
+.chips span:hover{border-color:var(--hot);color:var(--hot)}
+.rise{opacity:0;translate:0 2rem;transition:opacity .7s,translate .7s,transform .2s}.rise.on{opacity:1;translate:0 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem}
+.skills div{background:#151c33cc;border:1px solid #ffffff1f;border-radius:14px;padding:1.25rem;text-align:center}
+.skills div:hover{border-color:var(--hot)}.skills svg{display:block;width:2.5rem;height:2.5rem;margin:0 auto .5rem;fill:none;stroke:var(--hot);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><a href="#projects">Major projects</a><a href="#journey">Activities</a><a href="#tools">Tools</a><a href="#contact">Contact</a></nav>
+<main>
+<header><img id="photo" src="photo.jpg" alt="Praveen" onerror="this.hidden=true">
+<h1>Praveen</h1><p>Second-year aerospace engineering student in Chennai, interested in space and propulsion.</p>
+<p id="type"></p><a class="btn" href="#projects">See my projects</a></header>
+<h2 id="projects">Major projects</h2><div id="list" class="grid"></div>
+<h2 id="journey">Things I’ve been trying</h2><ol id="time"></ol>
+<h2 id="tools">Tools I’m learning</h2><div class="skills"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>Python</div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15c3-10 5 4 8-3s4-4 6-5"/></svg>MATLAB</div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>CATIA V5</div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16M3 16h9a3 3 0 1 1-3 3"/></svg>ANSYS Fluent</div></div>
+<div id="hob" hidden><h2>Hobbies</h2><div id="hobbies" class="grid"></div></div>
+<h2 id="contact">Contact</h2><p><a href="https://linkedin.com/in/praveen-2007-p">LinkedIn</a> <a id="resume" hidden download>Download my resume</a></p>
+</main>
+<script src="projects.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+function el(parent,tag,text){const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e}
+function card(box,p){const a=el(box,'article');
+if(p.image){const i=el(a,'img');i.src=p.image;i.alt=p.title}
+else if(box.id==='list')el(a,'div',p.title.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase()).className='cover';
+el(a,'h3',p.title);if(p.status)el(a,'small',p.status);el(a,'p',p.about);
+if(p.link){el(a,'a','See the files').href=p.link}}
+PROJECTS.forEach(p=>card($('list'),p));
+[...ACTIVITIES].sort((a,b)=>b.date.localeCompare(a.date)).forEach(p=>{const li=el($('time'),'li');el(li,'small',p.date);el(li,'br');el(li,'strong',p.title);el(li,'p',p.about);
+if(p.image){const i=el(li,'img');i.src=p.image;i.alt=p.title;i.style.maxWidth='100%'}
+if(p.link)el(li,'a','See more').href=p.link});
+if(!ACTIVITIES.length)el($('time'),'li','Small builds and experiments will show up here.');
+HOBBIES.forEach(h=>card($('hobbies'),h));$('hob').hidden=!HOBBIES.length;
+if(RESUME){$('resume').href=RESUME;$('resume').hidden=false}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const words=['Learning propulsion.','Writing Python.','Building as I learn.'];
+let w=0,n=0,d=1;
+(function type(){const t=words[w];if(calm){$('type').textContent=t;return}
+n+=d;$('type').textContent=t.slice(0,n);let wait=d>0?80:35;
+if(n===t.length){d=-1;wait=1500}else if(n===0){d=1;w=(w+1)%words.length}
+setTimeout(type,wait)})();
+const c=$('sky'),x=c.getContext('2d');let stars=[];
+function size(){c.width=innerWidth;c.height=innerHeight;stars=Array.from({length:140},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3}))}
+function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#cfe0ff';for(const s of stars){x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(!calm)s.y=(s.y+s.r*.15)%c.height}if(!calm)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(calm)draw()});size();draw();
+if(!calm&&'IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}));
+document.querySelectorAll('article,h2,li').forEach(e=>{e.classList.add('rise');o.observe(e)})}
+</script></body></html>
